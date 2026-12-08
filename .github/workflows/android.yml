@@ -31,6 +31,8 @@ jobs:
       - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
+      - run: python3 -m pip install Pillow
+      - run: python3 scripts/android_brand.py
       - run: chmod +x android/gradlew
       - run: ./gradlew assembleDebug
         working-directory: android
