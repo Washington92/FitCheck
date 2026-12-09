@@ -36,6 +36,24 @@ jobs:
       - run: chmod +x android/gradlew
       - run: ./gradlew assembleDebug
         working-directory: android
+      - name: Verify APK signature and record certificate fingerprint
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" verify --verbose --print-certs "$apk" > apk-signature.txt
+          fingerprint=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' apk-signature.txt)
+          [[ "$fingerprint" =~ ^[[:xdigit:]]{64}$ ]]
+          printf 'APK certificate SHA-256: %s\n' "$fingerprint" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "$apk" > apk-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FitCheck-signature-report
+          path: |
+            apk-signature.txt
+            apk-sha256.txt
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: FitCheck-debug
