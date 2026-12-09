@@ -30,3 +30,18 @@ input[type="file"][accept=".json,application/json"]::file-selector-button{
 section:has(input[type="file"][accept=".json,application/json"]) :focus-visible{
   outline:2px solid #FFBF00;outline-offset:3px;
 }
+
+/* Recovery warning: visual only; never implies that a save succeeded. */
+main > section[role="alert"] {
+  background:#1D1E23;
+  border:1px solid #F06B70;
+  border-inline-start-width:4px;
+  color:#F5F5F7;
+  padding:14px 16px;
+  border-radius:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+@media (forced-colors:active) {
+  main > section[role="alert"] { border-color:CanvasText; color:CanvasText; background:Canvas; }
+}
