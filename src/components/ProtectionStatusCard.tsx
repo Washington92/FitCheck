@@ -1,0 +1,45 @@
+import type { CSSProperties } from "react";
+
+export type ProtectionStatus = "ready" | "busy" | "offline" | "warning" | "error";
+export interface ProtectionStatusCardProps {
+  title: string;
+  description: string;
+  status: ProtectionStatus;
+  theme: "light" | "dark";
+  action?: { label: string; onClick: () => void; disabled?: boolean };
+}
+
+const labels: Record<ProtectionStatus, string> = {
+  ready: "Disponível", busy: "Em andamento", offline: "Offline",
+  warning: "Atenção", error: "Falha",
+};
+
+/** Presentation only: callers supply verified status and actions. */
+export function ProtectionStatusCard({ title, description, status, theme, action }: ProtectionStatusCardProps) {
+  const dark = theme === "dark";
+  const accent = status === "ready" ? "#36C991" : status === "error" ? "#F06B70" : "#FFBF00";
+  const style: CSSProperties = {
+    background: dark ? "#1D1E23" : "#FFFFFF",
+    color: dark ? "#F5F5F7" : "#101114",
+    border: dark ? "1px solid #35363B" : "1px solid #D8D9DE",
+    borderRadius: 18, padding: 16, display: "grid", gap: 12,
+    minWidth: 0, overflowWrap: "anywhere",
+  };
+  return (
+    <section style={style} aria-label={title}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+        <strong style={{ fontSize: 16 }}>{title}</strong>
+        <span role="status" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13 }}>
+          <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: accent, border: dark ? "none" : "1px solid #62636A" }} />
+          {labels[status]}
+        </span>
+      </div>
+      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: dark ? "#C5C6CC" : "#50515A" }}>{description}</p>
+      {action && <button type="button" onClick={action.onClick} disabled={action.disabled || status === "busy"} style={{
+        minHeight: 44, border: 0, borderRadius: 12, padding: "10px 16px",
+        background: "#FFBF00", color: "#101114", fontWeight: 600,
+        opacity: action.disabled || status === "busy" ? 0.55 : 1,
+      }}>{action.label}</button>}
+    </section>
+  );
+}
