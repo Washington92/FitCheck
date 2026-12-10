@@ -45,3 +45,64 @@ main > section[role="alert"] {
 @media (forced-colors:active) {
   main > section[role="alert"] { border-color:CanvasText; color:CanvasText; background:Canvas; }
 }
+
+/* Home actions and navigation */
+main > section:has(> button + h2 + small) {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  border-color: #493624;
+  background:
+    radial-gradient(ellipse at top, #ff9f0a22, transparent 65%),
+    linear-gradient(#ffaf4c12 1px, transparent 1px),
+    linear-gradient(90deg, #ffaf4c12 1px, transparent 1px),
+    #19191c;
+  background-size: auto, 24px 24px, 24px 24px, auto;
+}
+
+main > section:has(> button + h2 + small) > button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  border-color: #ffb64d;
+  box-shadow: 0 0 0 5px #ff9f0a24;
+}
+
+main > section:has(> button + h2 + small) > h2 {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 6vw, 30px);
+  letter-spacing: -0.04em;
+}
+
+main > section:has(> button + h2 + small) + section {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+main > section:has(> button + h2 + small) + section > button {
+  min-height: 52px;
+  padding-inline: 16px;
+  text-align: start;
+  background: #1c1d21;
+}
+
+main > nav[aria-label="Navegação principal"] > button {
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 4px;
+}
+
+main > nav[aria-label="Navegação principal"] > button.active {
+  background: #302416;
+  border-color: #ad6b20;
+  color: #ffc478;
+}
+
+main > section:has(> button + h2 + small) button:focus-visible,
+main > section:has(> button + h2 + small) + section button:focus-visible,
+main > nav[aria-label="Navegação principal"] > button:focus-visible {
+  outline: 2px solid #ffbf69;
+  outline-offset: 3px;
+}
