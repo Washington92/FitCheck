@@ -38,6 +38,8 @@ jobs:
         working-directory: android
       - name: Verify APK signature and record certificate fingerprint
         shell: bash
+        env:
+          FITCHECK_INSTALLED_CERT_SHA256: ${{ vars.FITCHECK_INSTALLED_CERT_SHA256 }}
         run: |
           set -euo pipefail
           apk=android/app/build/outputs/apk/debug/app-debug.apk
@@ -47,6 +49,14 @@ jobs:
           [[ "$fingerprint" =~ ^[[:xdigit:]]{64}$ ]]
           printf 'APK certificate SHA-256: %s\n' "$fingerprint" >> "$GITHUB_STEP_SUMMARY"
           sha256sum "$apk" > apk-sha256.txt
+          expected="${FITCHECK_INSTALLED_CERT_SHA256:-}"
+          if [[ -n "$expected" ]]; then
+            [[ "$expected" =~ ^[[:xdigit:]]{64}$ ]] || { echo "Invalid expected certificate fingerprint"; exit 1; }
+            [[ "${fingerprint,,}" == "${expected,,}" ]] || { echo "APK certificate differs from installed baseline"; exit 1; }
+            echo "Certificate matches configured installed baseline." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Update compatibility unverified: installed certificate baseline not configured." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: FitCheck-signature-report
