@@ -9,6 +9,8 @@ export interface ProtectionStatusCardProps {
   action?: { label: string; onClick: () => void; disabled?: boolean };
 }
 
+const statusSymbols: Record<ProtectionStatus, string> = { ready: "✓", busy: "…", offline: "−", warning: "!", error: "×" };
+
 const labels: Record<ProtectionStatus, string> = {
   ready: "Disponível", busy: "Em andamento", offline: "Offline",
   warning: "Atenção", error: "Falha",
@@ -32,7 +34,7 @@ export function ProtectionStatusCard({ title, description, status, theme, action
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
         <strong style={{ fontSize: 16 }}>{title}</strong>
         <span role="status" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13 }}>
-          <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: accent, border: dark ? "none" : "1px solid #62636A" }} />
+          <span aria-hidden="true" style={{ width: 22, height: 22, flexShrink: 0, display: "inline-grid", placeItems: "center", borderRadius: "50%", background: accent, color: "#101114", fontWeight: 700, fontSize: 15, lineHeight: 1 }}>{statusSymbols[status]}</span>
           {labels[status]}
         </span>
       </div>
