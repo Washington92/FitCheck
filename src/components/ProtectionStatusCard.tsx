@@ -24,6 +24,8 @@ export function ProtectionStatusCard({ title, description, status, theme, action
     border: dark ? "1px solid #35363B" : "1px solid #D8D9DE",
     borderRadius: 18, padding: 16, display: "grid", gap: 12,
     minWidth: 0, overflowWrap: "anywhere",
+    gridTemplateRows: action ? "auto 1fr auto" : "auto 1fr",
+    alignContent: "start",
   };
   return (
     <section style={style} aria-label={title}>
@@ -37,8 +39,10 @@ export function ProtectionStatusCard({ title, description, status, theme, action
       <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: dark ? "#C5C6CC" : "#50515A" }}>{description}</p>
       {action && <button type="button" onClick={action.onClick} disabled={action.disabled || status === "busy"} style={{
         minHeight: 44, border: 0, borderRadius: 12, padding: "10px 16px",
-        background: "#FFBF00", color: "#101114", fontWeight: 600,
-        opacity: action.disabled || status === "busy" ? 0.55 : 1,
+        background: action.disabled || status === "busy" ? (dark ? "#35363B" : "#E5E5EA") : "#FFBF00",
+        color: action.disabled || status === "busy" ? (dark ? "#C5C6CC" : "#50515A") : "#101114",
+        fontWeight: 600, fontSize: 14, width: "100%", overflowWrap: "anywhere",
+        cursor: action.disabled || status === "busy" ? "not-allowed" : "pointer",
       }}>{action.label}</button>}
     </section>
   );
