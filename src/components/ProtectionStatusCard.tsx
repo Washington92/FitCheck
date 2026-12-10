@@ -31,7 +31,7 @@ export function ProtectionStatusCard({ title, description, status, theme, detail
     alignContent: "start",
   };
   return (
-    <section style={style} aria-label={title}>
+    <section style={style} aria-label={title} aria-busy={status === "busy"}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
         <strong style={{ fontSize: 16 }}>{title}</strong>
         <span role="status" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13 }}>
@@ -46,6 +46,7 @@ export function ProtectionStatusCard({ title, description, status, theme, detail
         background: action.disabled || status === "busy" ? (dark ? "#35363B" : "#E5E5EA") : "#FFBF00",
         color: action.disabled || status === "busy" ? (dark ? "#C5C6CC" : "#50515A") : "#101114",
         fontWeight: 600, fontSize: 14, width: "100%", overflowWrap: "anywhere",
+        outlineOffset: 3, touchAction: "manipulation",
         cursor: action.disabled || status === "busy" ? "not-allowed" : "pointer",
       }}>{action.label}</button>}
     </section>
