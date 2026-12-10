@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 
 export type ProtectionStatus = "ready" | "busy" | "offline" | "warning" | "error";
 export interface ProtectionStatusCardProps {
@@ -19,6 +19,8 @@ const labels: Record<ProtectionStatus, string> = {
 
 /** Presentation only: callers supply verified status and actions. */
 export function ProtectionStatusCard({ title, description, status, theme, detail, action }: ProtectionStatusCardProps) {
+  const descriptionId = useId();
+  const detailId = useId();
   const dark = theme === "dark";
   const accent = status === "ready" ? "#36C991" : status === "error" ? "#F06B70" : "#FFBF00";
   const style: CSSProperties = {
@@ -39,9 +41,9 @@ export function ProtectionStatusCard({ title, description, status, theme, detail
           {labels[status]}
         </span>
       </div>
-      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: dark ? "#C5C6CC" : "#50515A" }}>{description}</p>
-      {detail && <p style={{ margin: 0, fontSize: 12, lineHeight: 1.5, color: dark ? "#C5C6CC" : "#50515A" }}>{detail}</p>}
-      {action && <button type="button" onClick={action.onClick} disabled={action.disabled || status === "busy"} style={{
+      <p id={descriptionId} style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: dark ? "#C5C6CC" : "#50515A" }}>{description}</p>
+      {detail && <p id={detailId} style={{ margin: 0, fontSize: 12, lineHeight: 1.5, color: dark ? "#C5C6CC" : "#50515A" }}>{detail}</p>}
+      {action && <button type="button" aria-describedby={detail ? `${descriptionId} ${detailId}` : descriptionId} onClick={action.onClick} disabled={action.disabled || status === "busy"} style={{
         minHeight: 44, border: 0, borderRadius: 12, padding: "10px 16px",
         background: action.disabled || status === "busy" ? (dark ? "#35363B" : "#E5E5EA") : "#FFBF00",
         color: action.disabled || status === "busy" ? (dark ? "#C5C6CC" : "#50515A") : "#101114",
